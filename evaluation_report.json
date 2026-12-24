@@ -1,0 +1,86 @@
+[
+  {
+    "Model": "BKT (NumPy)",
+    "Accuracy": 0.7867,
+    "Precision": 0.7803,
+    "Recall": 0.9711,
+    "F1_Score": 0.8653,
+    "ROC_AUC": 0.7418,
+    "Confusion_Matrix": {
+      "TN": 8370,
+      "FP": 15883,
+      "FN": 1680,
+      "TP": 56411
+    }
+  },
+  {
+    "Model": "Logistic Regression (NumPy)",
+    "Accuracy": 0.798,
+    "Precision": 0.8202,
+    "Recall": 0.9139,
+    "F1_Score": 0.8645,
+    "ROC_AUC": 0.837,
+    "Confusion_Matrix": {
+      "TN": 12619,
+      "FP": 11634,
+      "FN": 5003,
+      "TP": 53088
+    }
+  },
+  {
+    "Model": "KNN - Euclidean (NumPy)",
+    "Accuracy": 0.7982,
+    "Precision": 0.8156,
+    "Recall": 0.9225,
+    "F1_Score": 0.8658,
+    "ROC_AUC": 0.8287,
+    "Confusion_Matrix": {
+      "TN": 12140,
+      "FP": 12113,
+      "FN": 4501,
+      "TP": 53590
+    }
+  },
+  {
+    "Model": "KNN - Manhattan (NumPy)",
+    "Accuracy": 0.8006,
+    "Precision": 0.8154,
+    "Recall": 0.9272,
+    "F1_Score": 0.8678,
+    "ROC_AUC": 0.8331,
+    "Confusion_Matrix": {
+      "TN": 12062,
+      "FP": 12191,
+      "FN": 4227,
+      "TP": 53864
+    }
+  },
+  {
+    "Model": "KNN - Cosine (NumPy)",
+    "Accuracy": 0.7847,
+    "Precision": 0.8225,
+    "Recall": 0.8859,
+    "F1_Score": 0.8531,
+    "ROC_AUC": 0.8235,
+    "Confusion_Matrix": {
+      "TN": 13148,
+      "FP": 11105,
+      "FN": 6626,
+      "TP": 51465
+    }
+  },
+  {
+    "Model": "Neural Network (NumPy)",
+    "Accuracy": 0.803,
+    "Precision": 0.8129,
+    "Recall": 0.9362,
+    "F1_Score": 0.8702,
+    "ROC_AUC": 0.8483,
+    "Confusion_Matrix": {
+      "TN": 11734,
+      "FP": 12519,
+      "FN": 3704,
+      "TP": 54387
+    }
+  }
+]

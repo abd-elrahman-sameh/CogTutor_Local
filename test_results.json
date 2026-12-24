@@ -1,0 +1,92 @@
+[
+  {
+    "test_id": "TC-01",
+    "category": "Normal",
+    "title": "High-Mastery Student Prediction",
+    "input": "Mastery=0.85, Streak=0.80, Low Difficulty=0.25",
+    "expected_behavior": "High success probability (> 0.75)",
+    "actual_output": "NeuralNet Prob = 0.8143",
+    "status": "PASS"
+  },
+  {
+    "test_id": "TC-02",
+    "category": "Normal",
+    "title": "BKT Posterior Mastery Update on Correct Answer",
+    "input": "Initial P(L)=0.30, Observation=Correct (1)",
+    "expected_behavior": "Posterior mastery increases above 0.30",
+    "actual_output": "Updated P(L) = 0.6987",
+    "status": "PASS"
+  },
+  {
+    "test_id": "TC-03",
+    "category": "Normal",
+    "title": "Graph Search (BFS vs A*) Prerequisite Path",
+    "input": "Start=Skill 80, Goal=Skill 312 with weak mastery",
+    "expected_behavior": "Valid multi-hop path ending at 312.0 with positive cost",
+    "actual_output": "BFS=[80.0, 85.0, 86.0, 312.0], A*=[80.0, 85.0, 86.0, 312.0], Cost=4.138",
+    "status": "PASS"
+  },
+  {
+    "test_id": "TC-04",
+    "category": "Challenging",
+    "title": "Cognitive Dissonance \u2014 Lucky Guess Detection",
+    "input": "Low expected mastery P=0.18 vs fast correct behavior Q=0.90",
+    "expected_behavior": "KL >= 0.45, Flag 'Lucky Guess / Fluke', Diagnostic=True",
+    "actual_output": "KL=1.4357, Type='Lucky Guess / Fluke', Diagnostic=True",
+    "status": "PASS"
+  },
+  {
+    "test_id": "TC-05",
+    "category": "Challenging",
+    "title": "Cognitive Dissonance \u2014 Slip / Distraction Detection",
+    "input": "High expected mastery P=0.88 vs wrong answer Q=0.12",
+    "expected_behavior": "KL >= 0.45, Flag 'Slip / Distraction', Diagnostic=True",
+    "actual_output": "KL=1.5142, Type='Slip / Distraction', Diagnostic=True",
+    "status": "PASS"
+  },
+  {
+    "test_id": "TC-06",
+    "category": "Challenging",
+    "title": "Temporal Attention Prerequisite Attribution",
+    "input": "Target Skill=375 (Inequalities), History has failed prerequisite Skill 5 (Number Line)",
+    "expected_behavior": "Attention weights sum to 1.0 and assign highest weight to Skill 5",
+    "actual_output": "Weights=[0.8443, 0.1557], Top='Step -2: Number Line (Wrong)'",
+    "status": "PASS"
+  },
+  {
+    "test_id": "TC-07",
+    "category": "Invalid Input",
+    "title": "Out-of-Bounds / Zero Probability Clipping in KL Divergence",
+    "input": "Invalid P=-5.0, Q=0.0 (would cause log(0) or NaN without clipping)",
+    "expected_behavior": "Safe numeric clipping without NaN/Inf crash",
+    "actual_output": "KL=0.0, Type='Aligned', Finite=True",
+    "status": "PASS"
+  },
+  {
+    "test_id": "TC-08",
+    "category": "Invalid Input",
+    "title": "Cold-Start Empty History & Unknown Skill ID",
+    "input": "Empty history list [] and non-existent Skill ID=999999",
+    "expected_behavior": "Graceful fallback returning empty arrays without KeyError/IndexError",
+    "actual_output": "AttnLen=0, MissingPrereqs=[]",
+    "status": "PASS"
+  },
+  {
+    "test_id": "TC-09",
+    "category": "Unseen Input",
+    "title": "Held-Out Test Student Inference Consistency",
+    "input": "Unseen Test Student ID=54318, Skill=312",
+    "expected_behavior": "Both NumPy models produce calibrated probabilities in [0, 1]",
+    "actual_output": "LogReg=0.6114, NeuralNet=0.6795",
+    "status": "PASS"
+  },
+  {
+    "test_id": "TC-10",
+    "category": "Unseen / Edge Input",
+    "title": "Zero-Vector Cosine KNN & XAI Explanation Generation",
+    "input": "All-zero standardized vector in Cosine KNN + XAI report synthesis",
+    "expected_behavior": "No division-by-zero in Cosine distance and complete 4-part XAI string",
+    "actual_output": "DistsFinite=True, XAI_Lines=4",
+    "status": "PASS"
+  }
+]
